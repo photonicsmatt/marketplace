@@ -1,0 +1,1 @@
+# Dependencies\nnode_modules/\n\n# Next.js\n.next/\nout/\n\n# Env\n.env\n.env.local\n.env.production.local\n.env.development.local\n\n# Debug\nnpm-debug.log*\n\n# Misc\n.DS_Store\n*.tsbuildinfo\nnext-env.d.ts
