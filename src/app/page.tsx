@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 
 const productCategories = [
@@ -185,14 +184,6 @@ export default function Home() {
         </div>
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28">
           <div className="text-center max-w-4xl mx-auto">
-            <Image
-              src="/marketplace/logo.svg"
-              alt="Photonics Marketplace"
-              width={320}
-              height={64}
-              priority
-              className="mx-auto mb-10 brightness-0 invert"
-            />
             <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white leading-tight">
               Showcase your products and services to the largest qualified
               audience of photonics buyers worldwide.
@@ -266,23 +257,21 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 xl:grid-cols-4">
+          <div className="mt-14 space-y-10">
             {industrySectors.map((sector) => (
-              <div
-                key={sector.title}
-                className="bg-muted rounded-xl p-6 border border-border hover:border-navy/30 hover:shadow-md transition-all"
-              >
-                <div className="flex items-center gap-2.5 mb-4">
-                  <div className="w-10 h-10 rounded-lg bg-navy/10 flex items-center justify-center text-navy">
+              <div key={sector.title}>
+                <div className="flex items-center gap-3 mb-5">
+                  <div className="w-10 h-10 rounded-full bg-navy flex items-center justify-center text-white shrink-0">
                     {sector.icon}
                   </div>
-                  <h3 className="font-bold text-navy text-sm">{sector.title}</h3>
+                  <h3 className="text-lg font-bold text-navy">{sector.title}</h3>
+                  <div className="flex-1 h-px bg-border ml-2" />
                 </div>
-                <div className="flex flex-wrap gap-1.5">
+                <div className="flex flex-wrap gap-3 pl-[52px]">
                   {sector.companies.map((company) => (
                     <span
                       key={company}
-                      className="inline-block px-2.5 py-1 bg-white rounded-md text-xs font-medium text-gray-700 border border-border"
+                      className="inline-block px-4 py-2 bg-muted rounded-lg text-sm font-semibold text-navy border border-border hover:bg-navy hover:text-white hover:border-navy transition-colors cursor-default"
                     >
                       {company}
                     </span>
@@ -361,7 +350,7 @@ export default function Home() {
       <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-3xl md:text-4xl font-bold text-navy">
-            Exhibitor Packages Starting at $7,645
+            Exhibitor Packages
           </h2>
           <p className="mt-4 text-lg text-gray-600 max-w-2xl mx-auto">
             Choose from three tiers designed to fit your marketing goals.
