@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 
@@ -10,12 +11,14 @@ export default function Header() {
     <header className="sticky top-0 z-50 bg-white border-b border-border shadow-sm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
-          <Link href="/" className="flex items-center gap-2">
-            <span className="text-2xl font-bold tracking-tight">
-              <span className="text-navy">PHOTONICS</span>{" "}
-              <span className="text-cyan">marketplace</span>
-              <sup className="text-cyan text-xs">&reg;</sup>
-            </span>
+          <Link href="/" className="flex items-center">
+            <Image
+              src="/marketplace/logo.svg"
+              alt="Photonics Marketplace"
+              width={240}
+              height={48}
+              priority
+            />
           </Link>
 
           <nav className="hidden md:flex items-center gap-8">

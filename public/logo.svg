@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 120" fill="none">
+  <text x="0" y="68" font-family="Arial Black, Arial, Helvetica, sans-serif" font-weight="900" font-size="72" fill="#003366" letter-spacing="-1">PHOTONICS</text>
+  <text x="105" y="110" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="52" fill="#00aadd" letter-spacing="1" font-style="italic">marketplace</text>
+  <circle cx="555" cy="78" r="14" stroke="#00aadd" stroke-width="2.5" fill="none"/>
+  <text x="548" y="86" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" fill="#00aadd">R</text>
+</svg>

@@ -73,7 +73,7 @@ const tiers = [
     description:
       "Maximum exposure with premier placement, full-page print ad, and top-tier limits.",
     cta: "Get Started",
-    highlight: true,
+    highlight: false,
   },
 ];
 
@@ -101,54 +101,25 @@ export default function PricingPage() {
             {tiers.map((tier) => (
               <div
                 key={tier.name}
-                className={`relative rounded-2xl p-8 flex flex-col ${
-                  tier.highlight
-                    ? "bg-navy text-white shadow-2xl ring-4 ring-cyan/30 scale-105"
-                    : "bg-white text-foreground shadow-lg border border-border"
-                }`}
+                className="relative rounded-2xl p-8 flex flex-col bg-white text-foreground shadow-lg border border-border hover:border-navy hover:shadow-xl transition-all"
               >
-                {tier.highlight && (
-                  <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-cyan text-white text-xs font-bold uppercase tracking-wider px-4 py-1 rounded-full">
-                    Most Popular
-                  </div>
-                )}
-                <h2
-                  className={`text-xl font-bold ${
-                    tier.highlight ? "text-cyan-light" : "text-navy"
-                  }`}
-                >
+                <h2 className="text-xl font-bold text-navy">
                   {tier.name}
                 </h2>
                 <div className="mt-4">
-                  <span
-                    className={`text-4xl font-bold ${
-                      tier.highlight ? "text-white" : "text-navy"
-                    }`}
-                  >
+                  <span className="text-4xl font-bold text-navy">
                     {tier.price}
                   </span>
-                  <span
-                    className={`text-sm ${
-                      tier.highlight ? "text-gray-300" : "text-gray-500"
-                    }`}
-                  >
+                  <span className="text-sm text-gray-500">
                     /year
                   </span>
                 </div>
-                <p
-                  className={`mt-3 text-sm leading-relaxed ${
-                    tier.highlight ? "text-gray-300" : "text-gray-600"
-                  }`}
-                >
+                <p className="mt-3 text-sm leading-relaxed text-gray-600">
                   {tier.description}
                 </p>
                 <Link
                   href={`/signup?package=${tier.name.toLowerCase()}`}
-                  className={`mt-8 inline-flex items-center justify-center rounded-lg px-6 py-3 text-sm font-semibold transition-colors ${
-                    tier.highlight
-                      ? "bg-cyan text-white hover:bg-cyan-light"
-                      : "bg-navy text-white hover:bg-navy-dark"
-                  }`}
+                  className="mt-8 inline-flex items-center justify-center rounded-lg px-6 py-3 text-sm font-semibold transition-colors bg-navy text-white hover:bg-navy-dark"
                 >
                   {tier.cta}
                 </Link>
@@ -179,7 +150,7 @@ export default function PricingPage() {
                   <th className="text-center px-6 py-4 font-semibold text-sm">
                     Plus
                   </th>
-                  <th className="text-center px-6 py-4 font-semibold text-sm bg-cyan">
+                  <th className="text-center px-6 py-4 font-semibold text-sm">
                     Premium
                   </th>
                 </tr>
@@ -199,7 +170,7 @@ export default function PricingPage() {
                     <td className="px-6 py-4 text-sm text-center text-gray-600">
                       {feat.plus}
                     </td>
-                    <td className="px-6 py-4 text-sm text-center font-semibold text-navy">
+                    <td className="px-6 py-4 text-sm text-center text-gray-600">
                       {feat.premium}
                     </td>
                   </tr>
@@ -212,7 +183,7 @@ export default function PricingPage() {
                   <td className="px-6 py-4 text-sm text-center font-bold">
                     $8,905
                   </td>
-                  <td className="px-6 py-4 text-sm text-center font-bold bg-cyan">
+                  <td className="px-6 py-4 text-sm text-center font-bold">
                     $10,975
                   </td>
                 </tr>
@@ -225,11 +196,7 @@ export default function PricingPage() {
             {tiers.map((tier) => (
               <div
                 key={tier.name}
-                className={`rounded-xl p-6 border-2 ${
-                  tier.highlight
-                    ? "border-navy bg-navy/5"
-                    : "border-border bg-white"
-                }`}
+                className="rounded-xl p-6 border-2 border-border bg-white"
               >
                 <div className="flex items-center justify-between mb-4">
                   <h3 className="text-lg font-bold text-navy">{tier.name}</h3>

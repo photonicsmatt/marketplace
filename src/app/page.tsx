@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 const productCategories = [
@@ -120,10 +121,17 @@ export default function Home() {
         </div>
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 md:py-32">
           <div className="max-w-3xl">
+            <Image
+              src="/marketplace/logo.svg"
+              alt="Photonics Marketplace"
+              width={360}
+              height={72}
+              priority
+              className="mb-8 brightness-0 invert animate-fade-in-up"
+            />
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight animate-fade-in-up">
-              Put Your Products in Front of{" "}
-              <span className="text-cyan-light">270,000+</span> Photonics
-              Professionals
+              Showcase your products and services to the largest qualified
+              audience of photonics buyers worldwide.
             </h1>
             <p className="mt-6 text-lg md:text-xl text-gray-300 leading-relaxed animate-fade-in-up-delay-1">
               The Photonics Marketplace is the industry&apos;s premier online
@@ -150,9 +158,8 @@ export default function Home() {
           <div className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-8 animate-fade-in-up-delay-3">
             {[
               { value: "270K+", label: "Annual Visitors" },
-              { value: "39,795", label: "Companies in March 2026" },
+              { value: "39,795+", label: "Companies Monthly" },
               { value: "140", label: "Countries Represented" },
-              { value: "52%", label: "Buy Detectors & Sensors" },
             ].map((stat) => (
               <div key={stat.label} className="text-center">
                 <div className="text-3xl md:text-4xl font-bold text-cyan-light">
@@ -169,20 +176,15 @@ export default function Home() {
       <section className="bg-muted border-b border-border py-6">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <p className="text-center text-sm text-gray-500 mb-4 font-medium uppercase tracking-wider">
-            Trusted by visitors from leading organizations
+            Trusted by current advertisers
           </p>
           <div className="flex flex-wrap justify-center gap-x-8 gap-y-2 text-sm font-medium text-gray-700">
             {[
-              "ASML",
-              "Lockheed Martin",
-              "Google",
-              "Boeing",
-              "Intel",
-              "Medtronic",
-              "Northrop Grumman",
+              "Edmund Optics",
               "Thorlabs",
-              "ZEISS",
-              "Harvard",
+              "Excelitas",
+              "Hamamatsu",
+              "IPG Photonics",
             ].map((name) => (
               <span key={name}>{name}</span>
             ))}
@@ -234,10 +236,10 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <p className="text-sm font-semibold text-cyan uppercase tracking-wider">
-              March 2026 Visitor Report
+              Visitor Report
             </p>
             <h2 className="mt-2 text-3xl md:text-4xl font-bold text-navy">
-              39,795 Companies From 140 Countries
+              39,795+ Companies From 140 Countries Every Month
             </h2>
             <p className="mt-4 text-lg text-gray-600 max-w-2xl mx-auto">
               Decision-makers from every major industry sector visit the
@@ -327,39 +329,19 @@ export default function Home() {
 
           <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
             {[
-              { name: "Base", price: "$7,645", highlight: false },
-              { name: "Plus", price: "$8,905", highlight: false },
-              { name: "Premium", price: "$10,975", highlight: true },
+              { name: "Base", price: "$7,645" },
+              { name: "Plus", price: "$8,905" },
+              { name: "Premium", price: "$10,975" },
             ].map((tier) => (
               <div
                 key={tier.name}
-                className={`rounded-xl p-6 border-2 ${
-                  tier.highlight
-                    ? "border-navy bg-navy text-white shadow-xl scale-105"
-                    : "border-border bg-white text-foreground"
-                }`}
+                className="rounded-xl p-6 border-2 border-border bg-white text-foreground hover:border-navy hover:shadow-lg transition-all"
               >
-                <h3
-                  className={`text-lg font-bold ${
-                    tier.highlight ? "text-cyan-light" : "text-navy"
-                  }`}
-                >
-                  {tier.name}
-                </h3>
-                <div
-                  className={`mt-2 text-3xl font-bold ${
-                    tier.highlight ? "text-white" : "text-navy"
-                  }`}
-                >
+                <h3 className="text-lg font-bold text-navy">{tier.name}</h3>
+                <div className="mt-2 text-3xl font-bold text-navy">
                   {tier.price}
                 </div>
-                <p
-                  className={`mt-1 text-sm ${
-                    tier.highlight ? "text-gray-300" : "text-gray-500"
-                  }`}
-                >
-                  per year
-                </p>
+                <p className="mt-1 text-sm text-gray-500">per year</p>
               </div>
             ))}
           </div>
